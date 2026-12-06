@@ -18,7 +18,7 @@
 
 ## What does it do?
 
-Point it at a Source 1 game folder (HL2, Black Mesa, L4D2, SFM, GMod content...), pick your Half-Life: Alyx addon as the target, and the program does the rest:
+Point it at a Source 1 game folder (HL2, Black Mesa, L4D2, SFM, GMod content...), a Garry's Mod addon (`.gma`) or a Steam Workshop link, pick your Half-Life: Alyx addon as the target, and the program does the rest:
 
 | Source 1 | Source 2 output |
 |---|---|
@@ -39,7 +39,10 @@ No external tools needed: no Crowbar, Blender or VTFEdit. Everything runs inside
 
 - **Native C++17:** a single multi-threaded application with a Qt5 interface. No Python, no external converters.
 - **Built-in model decompiler:** reads `.mdl` (v44–v49), `.vvd`, `.vtx`, `.phy` and `.ani` directly and writes binary DMX meshes and animations plus `.vmdl`, keeping skeleton, animations, flexes and physics.
+- **Pause and resume:** a long port can be paused; running files finish and nothing new starts until you resume.
 - **Its own compiler:** models, materials, textures, particle systems, sounds and sound events are written straight to their compiled Source 2 files, without resourcecompiler. It comes with the material types and particle rules it has learned from resourcecompiler, so a fresh install compiles most content directly. In Preferences you choose the program's compiler, resourcecompiler, or both (the default).
+- **Steam Workshop and Garry's Mod addons:** paste a Workshop link or item number into the source field and the item is downloaded and unpacked (one already in your Steam library is used from there). `.gma` addons, and older `_legacy.bin` Workshop downloads, are unpacked automatically; no gmad needed.
+- **Model subdivision:** optional smoothing (1x to 3x) for curved and organic surfaces. Hard corners, flat faces, the round rims of wheels and pipes, flexes and skinning are kept, and only edges that still look angular are split.
 - **SFM sessions to S2FM:** animation, cameras, lights and the timeline carry over; bones are matched to the ported skeletons, and the models, materials, sounds and particles the session uses are found and ported with it.
 - **GPU work:** BC7 texture compression, AI upscaling, PBR maps and image filters run on the graphics card through Direct3D 12 + DirectML (tensor cores), Direct3D 12 or Direct3D 11.
 - **PBR material generation:** Source 1 shaders (`VertexLitGeneric`, `LightmappedGeneric`, `EyeRefract` and more) become Source 2 PBR materials, on the same shaders Valve picks in Half-Life: Alyx. Normal, roughness, metalness and AO maps are generated, optionally with a trained AI model, and textures can be upscaled by an AI upscaler.
@@ -88,12 +91,14 @@ Times depend on the drive (HDD/SSD), core count, GPU and texture sizes.
 - Large models that studiomdl split into extra bodyparts (`clamped1`…`clamped8`) are kept whole.
 - Damaged `.vtx` files, or ones written by a different compiler version, are read safely: an unreadable part is skipped instead of crashing.
 - Eye reflections and eye sockets are set up for human models.
+- Subdivision (Model content → "Subdivide models", off by default) smooths low-poly curves at 1x, 2x or 3x.
 
 ### Textures & Materials
 - About 35 VTF formats are decoded in-process: DXT1/3/5, ATI1N/ATI2N, 8-bit RGB/RGBA variants and HDR (16/32-bit float).
 - Animated textures and sprite sheets become `.mks` sheets, downscaled when needed to fit.
 - Material paths follow the model's `$cdmaterials`. When a model built from parts of several packs has a material in another folder, it is found by file name.
 - Optional parallax: wall and floor materials get a height map and HLA's parallax shader, so bricks and stones gain depth.
+- Materials without their own detail get a subtle detail normal map by surface type (skin, stone, metal, wood, fabric).
 
 ### Maps *(experimental)*
 - `.bsp` brushes, faces, displacements, entities, static props and I/O connections are rebuilt as a Hammer 5 `.vmap`, without an intermediate `.vmf`.
@@ -131,6 +136,9 @@ Source2PortTools-cli port "E:/hl2" "C:/Steam/steamapps/common/Half-Life Alyx/con
 # Port and compile, looking for missing models and textures in installed games:
 Source2PortTools-cli port "E:/hl2" "C:/.../hlvr_addons/my_addon" --compile --rescue
 
+# Port a Steam Workshop item (link or item number):
+Source2PortTools-cli port "https://steamcommunity.com/sharedfiles/filedetails/?id=123456789" "C:/.../hlvr_addons/my_addon"
+
 # Selected files only:
 Source2PortTools-cli port "E:/hl2" "C:/.../hlvr_addons/my_addon" models/alyx.mdl models/props_c17/oildrum001.mdl
 
@@ -149,7 +157,7 @@ Source2PortTools-cli decompile "models/alyx.mdl" "output/alyx"
 
 | Command | What it does |
 |---|---|
-| `port <source> <addon> [file ...]` | Port a Source 1 folder, or only the listed files, into an HLA addon |
+| `port <source> <addon> [file ...]` | Port a Source 1 folder, a `.gma` file or a Steam Workshop item (link or number), or only the listed files, into an HLA addon |
 | `session <in.dmx> <addon> [out.dmx]` | Convert an SFM session for Source 2 Filmmaker |
 | `decompile <model.mdl> [folder]` | Decompile a model (`--transform` turns it to Source 2 axes) |
 | `map <map.bsp> <out.vmap>` | Convert a BSP map to a VMAP |
@@ -164,7 +172,7 @@ Source2PortTools-cli decompile "models/alyx.mdl" "output/alyx"
 | `version` | Show the version |
 | `help` | List every command and option (`<command> --help` works too) |
 
-`port` options: `--types` (models, textures, materials, particles, maps, sounds, sessions), `--compile`, `--compiler both|native|rc`, `--rescue`, `--merge-flexes`, `--no-pbr`, `--pbr-ai`, `--max-size <N|original>`, `--format png|tga`, `--flat`, `--skip-existing`, `--threads <N>`, `--gpu-api d3d11|d3d12|directml`. The `compile-*` commands take `--threads <N>` to compile several files at once. Messages follow the interface language, or `--lang tr|en`; `--verbose` shows the full technical log. A mistyped option is an error, not ignored. Exit code: `0` done, `1` failed or finished with errors, `2` wrong usage.
+`port` options: `--types` (models, textures, materials, particles, maps, sounds, sessions), `--compile`, `--compiler both|native|rc`, `--rescue`, `--rescue-vpks` / `--no-rescue-vpks`, `--merge-flexes`, `--subdivide [1..3]`, `--no-pbr`, `--pbr-ai`, `--max-size <N|original>`, `--format png|tga`, `--flat`, `--skip-existing`, `--threads <N>`, `--gpu-api d3d11|d3d12|directml`. The `compile-*` commands take `--threads <N>` to compile several files at once. Messages follow the interface language, or `--lang tr|en`; `--verbose` shows the full technical log. A mistyped option is an error, not ignored. Exit code: `0` done, `1` failed or finished with errors, `2` wrong usage.
 
 ---
 
