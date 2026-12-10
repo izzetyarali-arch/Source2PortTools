@@ -11,7 +11,12 @@
 <p align="center">
   <a href="https://github.com/izzetyarali-arch/Source2PortTools/releases/latest"><b>⬇ Download</b></a> ·
   <a href="https://discord.gg/Kwc4ZZNqfN"><b>💬 Discord</b></a> ·
+  <a href="https://developer.valvesoftware.com/wiki/Source2PortTools"><b>📖 Valve Developer Wiki</b></a> ·
   <a href="https://github.com/izzetyarali-arch/Source2PortTools/issues/new/choose"><b>🐞 Report a Bug</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/main_window.jpg" width="820" alt="Source2PortTools main window">
 </p>
 
 ---
@@ -32,6 +37,13 @@ Point it at a Source 1 game folder (HL2, Black Mesa, L4D2, SFM, GMod content...)
 | `.bsp` maps | `.vmap` *(experimental)* |
 
 No external tools needed: no Crowbar, Blender or VTFEdit. Everything runs inside the program, compiling included: the program has its own compiler for models, materials, textures, particles and sounds. Valve's `resourcecompiler.exe` from the Workshop Tools is used for maps and for the few things the program's own compiler does not cover yet.
+
+<p align="center">
+  <img src="docs/port.gif" width="820" alt="Porting a Left 4 Dead 2 character to Half-Life: Alyx">
+  <br><sub>Porting a Left 4 Dead 2 character (model, animations, materials and textures) to a Half-Life: Alyx addon.</sub>
+</p>
+
+A step-by-step guide is on the <a href="https://developer.valvesoftware.com/wiki/Source2PortTools">Valve Developer Community wiki</a>.
 
 ---
 
@@ -93,12 +105,22 @@ Times depend on the drive (HDD/SSD), core count, GPU and texture sizes.
 - Eye reflections and eye sockets are set up for human models.
 - Subdivision (Model content → "Subdivide models", off by default) smooths low-poly curves at 1x, 2x or 3x.
 
+<p align="center">
+  <img src="docs/modeldoc.jpg" width="820" alt="A ported model in ModelDoc">
+  <br><sub>The ported Left 4 Dead 2 Coach in Half-Life: Alyx's ModelDoc: materials, skins, animations, flexes and attachments carried over, compiled with no errors.</sub>
+</p>
+
 ### Textures & Materials
 - About 35 VTF formats are decoded in-process: DXT1/3/5, ATI1N/ATI2N, 8-bit RGB/RGBA variants and HDR (16/32-bit float).
 - Animated textures and sprite sheets become `.mks` sheets, downscaled when needed to fit.
 - Material paths follow the model's `$cdmaterials`. When a model built from parts of several packs has a material in another folder, it is found by file name.
 - Optional parallax: wall and floor materials get a height map and HLA's parallax shader, so bricks and stones gain depth.
 - Materials without their own detail get a subtle detail normal map by surface type (skin, stone, metal, wood, fabric).
+
+<p align="center">
+  <img src="docs/texture_before_after.jpg" width="820" alt="Texture before and after, with the generated PBR maps">
+  <br><sub>A Left 4 Dead 2 brick texture: the original 512×512 VTF, the AI-upscaled 1024×1024 color map, and the PBR maps generated with it.</sub>
+</p>
 
 ### Maps *(experimental)*
 - `.bsp` brushes, faces, displacements, entities, static props and I/O connections are rebuilt as a Hammer 5 `.vmap`, without an intermediate `.vmf`.
@@ -107,11 +129,21 @@ Times depend on the drive (HDD/SSD), core count, GPU and texture sizes.
 - Each kind of entity (NPCs, sounds, props, lights, triggers, particles, decals, grass...) can be left out of the map.
 - `light_environment`, `light` and `light_spot` become Source 2 lights; skybox names become `env_sky`; a light probe volume is added automatically.
 
+<p align="center">
+  <img src="docs/hammer.jpg" width="820" alt="A converted map in Hammer 5">
+  <br><sub>Left 4 Dead 2's <code>c1m4_atrium</code> converted to a <code>.vmap</code> and opened in Half-Life: Alyx's Hammer, with its props, materials and entities.</sub>
+</p>
+
 ### Resource Use
 - Cores, the RAM limit, process priority and the texture cache size are set in Preferences. The RAM limit is enforced: at the limit no new file is started until running ones finish, so the port slows down instead of stopping.
 - The status bar shows the program's memory, CPU use and free space on the destination drive; when the drive fills up, the port stops with one clear message.
 - When the source folder is on an HDD, file scanning uses fewer threads so the disk head does not keep seeking.
 - Folder and file names that would exceed Windows' 260-character path limit are shortened automatically.
+
+<p align="center">
+  <img src="docs/preferences.png" width="640" alt="Preferences: GPU and compiling">
+  <br><sub>Preferences: GPU backend, compiler choice and resource limits.</sub>
+</p>
 
 ---
 
