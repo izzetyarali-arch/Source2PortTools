@@ -52,7 +52,7 @@ What each Source 1 asset becomes:
 | SFM sessions (`.dmx`) | Source 2 Filmmaker sessions |
 | `.bsp` maps | `.vmap` |
 
-No external tools needed: no Crowbar, Blender, VTFEdit or Source 2 Viewer. Everything runs inside the program, compiling included. For Half-Life: Alyx the program has its own compiler for models, materials, textures, particles and sounds; the game's `resourcecompiler.exe` from the Workshop Tools is used for maps, for the few things the program's own compiler does not cover yet, and for Counter-Strike 2.
+No external tools needed: no model decompiler, 3D modeling program, texture converter or Source 2 asset viewer. Everything runs inside the program, compiling included. For Half-Life: Alyx the program has its own compiler for models, materials, textures, particles and sounds; the game's `resourcecompiler.exe` from the Workshop Tools is used for maps, for the few things the program's own compiler does not cover yet, and for Counter-Strike 2.
 
 <p align="center">
   <img src="docs/port.gif" width="820" alt="Porting a Left 4 Dead 2 character to Half-Life: Alyx">
