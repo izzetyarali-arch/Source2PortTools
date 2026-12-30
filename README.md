@@ -35,9 +35,9 @@ Target games:
 | Target | Output |
 |---|---|
 | **Half-Life: Alyx / S2FM** | Addon content compiled by the program's own compiler or by Alyx's `resourcecompiler.exe` |
-| **Counter-Strike 2** *(beta)* | Materials on CS2's own shaders (`csgo_complex`, `csgo_simple`, `csgo_glass`...), CS2 lights, fog and sky in maps; compiled by CS2's `resourcecompiler.exe` |
-| **Deadlock** *(beta)* | Materials on Deadlock's `pbr`, `environment_blend` and `cables` shaders, maps with Deadlock's entities. Source files only until Deadlock's Workshop Tools come out |
-| **S&Box** *(beta)* | Assets in the project's `Assets` folder: PNG textures, S&Box materials, `.sound` events, `.vmap` maps and `.prefab` particle effects; the S&Box editor compiles them |
+| **Counter-Strike 2** | Materials on CS2's own shaders (`csgo_complex`, `csgo_simple`, `csgo_glass`...), CS2 lights, fog and sky in maps; compiled by CS2's `resourcecompiler.exe` |
+| **Deadlock** | Materials on Deadlock's `pbr`, `environment_blend` and `cables` shaders, maps with Deadlock's entities. Source files only until Deadlock's Workshop Tools come out |
+| **S&Box** | Assets in the project's `Assets` folder: PNG textures, S&Box materials, `.sound` events, `.vmap` maps and `.prefab` particle effects; the S&Box editor compiles them |
 
 What each Source 1 asset becomes:
 
