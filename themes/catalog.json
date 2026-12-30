@@ -7,8 +7,8 @@
       "author": "Source2PortTools",
       "description": "Yağmurlu bir City 17 akşamı: portlama başlayınca Citadel uyanır, fırtına açılır, Strider devriyeye çıkar. Hayran yapımıdır; Valve ile bağlantısı yoktur.",
       "download_url": "https://raw.githubusercontent.com/izzetyarali-arch/Source2PortTools/main/themes/city_17.s2theme",
-      "sha256": "39bf4c7b147f5e67b5ae1e7549eccc7cd9167c7cb6df79dcd72ad1f65c984964",
-      "size_bytes": 4935556,
+      "sha256": "c9850669dfc50262d9b41894a85ee144daae29ec41c578c6ff5e80dd65d9f619",
+      "size_bytes": 4935596,
       "colors": { "bg_main": "#0B1216", "bg_input": "#141E24", "fg_text": "#E2EEF2", "border": "#3A4A52", "btn_primary": "#FF9A1F", "btn_success": "#2C92B0", "btn_danger": "#E0503C" }
     },
     {
@@ -18,8 +18,8 @@
       "author": "Source2PortTools",
       "description": "Kan tutulması altında ölü bir şehir: portlama başlayınca iblis ağacı uyanır, kılıçlar uçuşur, stil derecesi ilerlemeyle D'den SSS'ye tırmanır. Hayran yapımıdır; Capcom ile bağlantısı yoktur.",
       "download_url": "https://raw.githubusercontent.com/izzetyarali-arch/Source2PortTools/main/themes/devil_trigger.s2theme",
-      "sha256": "90cef85ffc8f6c58ec3ed0bb6f9511c5aebda73a1d2eba9752422f5afb0cff60",
-      "size_bytes": 6475966,
+      "sha256": "92b12bf8058479a9b8cccc07c56c8b9d959ded1836955248b02899b31716e680",
+      "size_bytes": 6475978,
       "colors": { "bg_main": "#0D0B0D", "bg_input": "#1A171A", "fg_text": "#F2E8EA", "border": "#4A4044", "btn_primary": "#E01838", "btn_success": "#3A9BE8", "btn_danger": "#FF3A3A" }
     },
     {
@@ -29,8 +29,8 @@
       "author": "Source2PortTools",
       "description": "Zümrüt ve altın bir gala gecesi: portlama başlayınca güneş ışınları döner, fıskiyeler dans eder, kemerin lambaları ve pencereler ilerlemeyle yanar.",
       "download_url": "https://raw.githubusercontent.com/izzetyarali-arch/Source2PortTools/main/themes/emerald_deco.s2theme",
-      "sha256": "6c6b621cd2ccc7918a7eab75a93fddd53689662d676c1019e8ad1f52a4231e17",
-      "size_bytes": 4516364,
+      "sha256": "8733370489d52e0ab5193ae4dc9116aaf2fa4bec9151c19bfa538486f0255659",
+      "size_bytes": 4515783,
       "colors": { "bg_main": "#0C1B1A", "bg_input": "#12282A", "fg_text": "#F6ECD6", "border": "#6B5C38", "btn_primary": "#C9A05A", "btn_success": "#3F9E78", "btn_danger": "#C4574A" }
     },
     {
@@ -40,8 +40,8 @@
       "author": "Source2PortTools",
       "description": "Parlak bir sabah: portlama başlayınca rüzgâr eser, göl canlanır, gökkuşağı ilerlemeyle çizilir ve çiçekler tek tek açar.",
       "download_url": "https://raw.githubusercontent.com/izzetyarali-arch/Source2PortTools/main/themes/frutiger_aero.s2theme",
-      "sha256": "21238a8959083945aac584325ff22d9f6c479b2eab7d2ee0243502a556059b50",
-      "size_bytes": 5279066,
+      "sha256": "6eb60ec59a68d78d0d6d952edcb1c3df775d76d3ec024cd73c4cece865eee073",
+      "size_bytes": 5278550,
       "colors": { "bg_main": "#DFF3FD", "bg_input": "#FFFFFF", "fg_text": "#0A2C44", "border": "#7CC4E8", "btn_primary": "#1E8CD8", "btn_success": "#4CBE1E", "btn_danger": "#E0422E" }
     },
     {
@@ -51,8 +51,8 @@
       "author": "Source2PortTools",
       "description": "Sessiz bir kutup gecesi: portlama başlayınca kuzey ışıkları gökyüzünü kaplar, kızak köpekleri koşar ve ilerlemeyle yıldızlardan bir geyik çizilir.",
       "download_url": "https://raw.githubusercontent.com/izzetyarali-arch/Source2PortTools/main/themes/north_night.s2theme",
-      "sha256": "5ceef5d96b011b23e02ac379f6579532d9bc30dae1daf5bd012f2353ae44c99e",
-      "size_bytes": 6605088,
+      "sha256": "b7e209110f678a0ff903c615c65adc0037d4eaae7ee8dc50c26be6b19c6e98ba",
+      "size_bytes": 6604859,
       "colors": { "bg_main": "#0C1628", "bg_input": "#16243C", "fg_text": "#E8F2FC", "border": "#38547A", "btn_primary": "#6FB3D2", "btn_success": "#3CC8A0", "btn_danger": "#D0607A" }
     },
     {
@@ -62,8 +62,8 @@
       "author": "Source2PortTools",
       "description": "Çalışan bir makine dairesi: birbirini çeviren dişliler, piston, buhar, elektrik arkları ve göstergeler.",
       "download_url": "https://raw.githubusercontent.com/izzetyarali-arch/Source2PortTools/main/themes/steampunk.s2theme",
-      "sha256": "8deb6170df64563ab5667f4ca3a2c40e2cbb65c9eb94595f1f5aaf418c254aca",
-      "size_bytes": 9588631,
+      "sha256": "7169a2806faa3fb839f117326c55fd0da3f846f5c7b4705a4d010853beeb5bbc",
+      "size_bytes": 9588630,
       "colors": { "bg_main": "#1E1510", "bg_input": "#2C2018", "fg_text": "#F6E8CC", "border": "#8A5F22", "btn_primary": "#D09A48", "btn_success": "#3A8D7A", "btn_danger": "#B5432E" }
     },
     {
@@ -73,9 +73,9 @@
       "author": "Source2PortTools",
       "description": "Denver, yağmurlu bir gece. Portlama başlayınca Ripper Mode devreye girer: fırtına kızıla döner, Blade Mode anlarında zaman yavaşlar, yağmur havada asılı kalır ve ekran kesiklerle bölünür. RAY ufukta pusuda bekler.",
       "download_url": "https://raw.githubusercontent.com/izzetyarali-arch/Source2PortTools/main/themes/vengeance.s2theme",
-      "sha256": "6375184a8f21ac047ef41a62bf5de986c938ba7326c9d83eb2272bf6834577aa",
-      "size_bytes": 2741524,
-      "colors": { "bg_main": "#070B10", "bg_input": "#0C141C", "fg_text": "#DCEFF8", "border": "#1E5A78", "btn_primary": "#1CC7FF", "btn_success": "#22B8E8", "btn_danger": "#FF1F38" }
+      "sha256": "d0b200e841d0d65c0a1aac180a161d66bb969226258356356866f7da50d6d4d5",
+      "size_bytes": 3371164,
+      "colors": { "bg_main": "#080D13", "bg_input": "#091017", "fg_text": "#DCEEF8", "border": "#6CA6C4", "btn_primary": "#8CD0EC", "btn_success": "#C8ECFA", "btn_danger": "#A83B40" }
     }
   ]
 }
