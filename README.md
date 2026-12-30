@@ -50,7 +50,7 @@ What each Source 1 asset becomes:
 | Sounds (`.wav`, `.mp3`) | `.vsnd_c` + sound events (`.vsndevts`) |
 | Skyboxes | HDR panorama |
 | SFM sessions (`.dmx`) | Source 2 Filmmaker sessions |
-| `.bsp` maps | `.vmap` *(experimental)* |
+| `.bsp` maps | `.vmap` |
 
 No external tools needed: no Crowbar, Blender, VTFEdit or Source 2 Viewer. Everything runs inside the program, compiling included. For Half-Life: Alyx the program has its own compiler for models, materials, textures, particles and sounds; the game's `resourcecompiler.exe` from the Workshop Tools is used for maps, for the few things the program's own compiler does not cover yet, and for Counter-Strike 2.
 
@@ -142,7 +142,7 @@ Times depend on the drive (HDD/SSD), core count, GPU and texture sizes.
   <br><sub>A Left 4 Dead 2 brick texture: the original 512×512 VTF, the AI-upscaled 1024×1024 color map, and the PBR maps generated with it.</sub>
 </p>
 
-### Maps *(experimental)*
+### Maps
 - `.bsp` brushes, faces, displacements, entities, static props and I/O connections are rebuilt as a Hammer 5 `.vmap`, without an intermediate `.vmf`.
 - Displacement blend painting becomes Hammer 5 vertex paint; overlays and decals are placed on their surfaces; grass sprites and detail models are carried over.
 - Files embedded in the `.bsp` (community maps' own textures, models and sounds) are extracted, and the materials, models, sounds and particles the map uses are found and ported with it.
